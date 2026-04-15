@@ -116,7 +116,9 @@ Use agent definitions from `agents/` as Copilot personas and skill content in `.
 <details>
 <summary><b>Codex / Other Agents</b></summary>
 
-Skills are plain Markdown - they work with any agent that accepts system prompts or instruction files. See [docs/getting-started.md](docs/getting-started.md).
+For Codex, use `AGENTS.md` as the persistent routing layer and load skills selectively from `skills/`. Start with [docs/codex-setup.md](docs/codex-setup.md).
+
+For other agents, the skills are plain Markdown and work with any tool that accepts system prompts or instruction files. See [docs/getting-started.md](docs/getting-started.md).
 
 </details>
 

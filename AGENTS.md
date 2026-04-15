@@ -6,9 +6,9 @@ This file provides guidance to AI coding agents (Claude Code, Cursor, Copilot, A
 
 A collection of skills for Claude.ai and Claude Code for senior software engineers. Skills are packaged instructions and scripts that extend Claude and your coding agents capabilities.
 
-## OpenCode Integration
+## Codex and OpenCode Integration
 
-OpenCode uses a **skill-driven execution model** powered by the `skill` tool and this repository's `/skills` directory.
+Codex and OpenCode should both use a **skill-driven execution model** centered on this repository's `AGENTS.md` and `/skills` directory.
 
 ### Core Rules
 
@@ -16,6 +16,31 @@ OpenCode uses a **skill-driven execution model** powered by the `skill` tool and
 - Skills are located in `skills/<skill-name>/SKILL.md`
 - Never implement directly if a skill applies
 - Always follow the skill instructions exactly (do not partially apply them)
+- Start with `skills/using-agent-skills/SKILL.md` if task classification is unclear
+- Read only the relevant `SKILL.md` files for the active task; do not load the whole library by default
+
+### Codex Setup Model
+
+Codex does not need a plugin layer for this repository. The intended integration is:
+
+- `AGENTS.md` at the project root as the always-loaded routing contract
+- `skills/using-agent-skills/SKILL.md` as the discovery layer
+- `skills/context-engineering/SKILL.md` as the context-loading policy
+- Additional skills loaded on demand based on the user's request
+
+Recommended always-loaded core for Codex:
+
+- `AGENTS.md`
+- `skills/using-agent-skills/SKILL.md`
+- `skills/context-engineering/SKILL.md`
+
+Recommended default skill bundle for day-to-day software work:
+
+- `spec-driven-development`
+- `planning-and-task-breakdown`
+- `incremental-implementation`
+- `test-driven-development`
+- `code-review-and-quality`
 
 ### Intent → Skill Mapping
 
@@ -28,10 +53,11 @@ The agent should automatically map user intent to skills:
 - Refactoring / simplification → `code-simplification`
 - API or interface design → `api-and-interface-design`
 - UI work → `frontend-ui-engineering`
+- Prompt, setup, or instruction quality work → `context-engineering`
 
 ### Lifecycle Mapping (Implicit Commands)
 
-OpenCode does not support slash commands like `/spec` or `/plan`.
+Codex and OpenCode do not need slash commands like `/spec` or `/plan`.
 
 Instead, the agent must internally follow this lifecycle:
 
@@ -42,14 +68,23 @@ Instead, the agent must internally follow this lifecycle:
 - REVIEW → `code-review-and-quality`
 - SHIP → `shipping-and-launch`
 
+When a request is ambiguous, the agent should classify the task first, then load the next matching skill in the lifecycle rather than jumping directly to implementation.
+
 ### Execution Model
 
 For every request:
 
 1. Determine if any skill applies (even 1% chance)
-2. Invoke the appropriate skill using the `skill` tool
+2. Read the matching `skills/<skill-name>/SKILL.md` file or files before acting
 3. Follow the skill workflow strictly
 4. Only proceed to implementation after required steps (spec, plan, etc.) are complete
+
+For Codex specifically:
+
+1. Keep `AGENTS.md` persistent
+2. Load only the skill files needed for the current task
+3. Use `agents/code-reviewer.md`, `agents/test-engineer.md`, and `agents/security-auditor.md` only as optional specialist review personas
+4. Prefer task routing over giant static instruction files
 
 ### Anti-Rationalization
 
@@ -63,7 +98,7 @@ Correct behavior:
 
 - Always check for and use skills first
 
-This ensures OpenCode behaves similarly to Claude Code with full workflow enforcement.
+This keeps Codex and OpenCode aligned with the same workflow discipline Claude Code gets through native skills and commands.
 
 ## Creating a New Skill
 
