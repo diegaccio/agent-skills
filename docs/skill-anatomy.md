@@ -4,10 +4,10 @@ This document describes the structure and format of agent-skills skill files. Us
 
 ## File Location
 
-Every skill lives in its own directory under `skills/`:
+Every skill lives in its own directory under `.opencode/skills/`:
 
 ```
-skills/
+.opencode/skills/
   skill-name/
     SKILL.md          # Required: The skill definition
     supporting-file.md # Optional: Reference material loaded on demand
@@ -114,7 +114,7 @@ Keep patterns and principles inline when under 50 lines.
 - Skill directories: `lowercase-hyphen-separated`
 - Skill files: `SKILL.md` (always uppercase)
 - Supporting files: `lowercase-hyphen-separated.md`
-- References: stored in `references/` at the project root, not inside skill directories
+- References: stored in `.opencode/references/`, not inside skill directories
 
 ## Cross-Skill References
 

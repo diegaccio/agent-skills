@@ -4,7 +4,7 @@ Thanks for your interest in contributing! This project is a collection of produc
 
 ## Adding a New Skill
 
-1. Create a directory under `skills/` with a kebab-case name
+1. Create a directory under `.opencode/skills/` with a kebab-case name
 2. Add a `SKILL.md` following the format in [docs/skill-anatomy.md](docs/skill-anatomy.md)
 3. Include YAML frontmatter with `name` and `description` fields
 4. Ensure the `description` starts with "Use when" and describes triggering conditions
@@ -34,7 +34,7 @@ Every skill should include these sections:
 - Don't duplicate content between skills — reference other skills instead
 - Don't add skills that are vague advice instead of actionable processes
 - Don't create supporting files unless content exceeds 100 lines
-- Don't put reference material inside skill directories — use `references/` instead
+- Don't put reference material inside skill directories — use `.opencode/references/` instead
 
 ## Modifying Existing Skills
 
